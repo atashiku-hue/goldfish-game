@@ -655,7 +655,7 @@ function ambFX(garb){const c=au();if(!c||AU.muted)return;
  else{const c=AU.ctx,t0=c.currentTime+1.0,n=12;const lp=c.createBiquadFilter();lp.type='lowpass';lp.frequency.value=2600;const g=c.createGain();g.gain.value=0;lp.connect(g);out(g,.12);
   const o=c.createOscillator(),o2=c.createOscillator();o.type='square';o2.type='sawtooth';o2.detune.value=8;const og2=c.createGain();og2.gain.value=.5;o.connect(lp);o2.connect(og2);og2.connect(lp);
   for(let i=0;i<n;i++){const tt=t0+i*.42,dop=1-i*.008,f=(i%2?750:960)*dop;o.frequency.setTargetAtTime(f,tt,.012);o2.frequency.setTargetAtTime(f,tt,.012);}
-  g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(.025,t0+.15);g.gain.setValueAtTime(.025,t0+.9);g.gain.exponentialRampToValueAtTime(.001,t0+n*.42);
+  g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(.016,t0+.15);g.gain.setValueAtTime(.016,t0+.9);g.gain.exponentialRampToValueAtTime(.001,t0+n*.42);
   o.start(t0);o2.start(t0);o.stop(t0+n*.42+.1);o2.stop(t0+n*.42+.1);}
  noise(.55,{v:.16,f:4200,q:.6,wet:.25,when:1.0});noise(.15,{v:.2,f:900,q:.8,wet:.1,when:1.0});for(let i=0;i<9;i++)tone(2600+Math.random()*3800,.09,{v:.02,when:1.02+Math.random()*.4,wet:.4});
  tone(2100,.5,{type:'sawtooth',v:.015,slide:-500,lp:2800,when:2.05,wet:.1});noise(.45,{v:.06,f:2400,q:3,when:2.05,wet:.1});tone(70,.25,{v:.125,when:2.08,wet:0});}

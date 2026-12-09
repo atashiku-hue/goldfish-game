@@ -1,3 +1,7 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>#gfload{position:fixed;left:0;top:0;right:0;bottom:0;z-index:100000;background:#3a0508;display:flex;flex-direction:column;align-items:center;justify-content:center;font:16px/1.6 system-ui,-apple-system,"Noto Sans TC",sans-serif;color:#ffe9b8;letter-spacing:1px}#gfload i{width:42px;height:42px;border-radius:50%;border:4px solid rgba(255,233,184,.25);border-top-color:#ffd77a;animation:gfsp 1s linear infinite;margin-bottom:14px}#gfload::after{content:"金魚求生記　載入中…  Loading…";white-space:pre}@keyframes gfsp{to{transform:rotate(360deg)}}</style><div id="gfload"><i></i></div>
 <title>金魚求生記</title>
 <meta name="gf-version" content="1.8.2-i18n(zh/en/ja)">
 <script data-goatcounter="https://atashiku.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
@@ -1221,3 +1225,4 @@ function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;try{update(dt
 newGame();resize();requestAnimationFrame(loop);cover();['touchend','click'].forEach(ev=>addEventListener(ev,()=>{try{const c=AU.ctx;if(c&&c.state!=='running')c.resume();}catch(e){}},true));try{window.focus();}catch(e){}addEventListener('pointerdown',()=>{try{window.focus();}catch(e){}},true);
 }
 </script>
+<script>(function(){var n=0,t=setInterval(function(){n++;var c=document.getElementById("cover");if((c&&/\bready\b/.test(c.className))||n>40){clearInterval(t);var e=document.getElementById("gfload");if(e&&e.parentNode)e.parentNode.removeChild(e);}},100);})();</script>
